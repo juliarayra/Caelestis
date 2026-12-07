@@ -22,3 +22,7 @@ dist-ssr
 *.sw?
 
 # Logs
+**/application.properties
+**/.env
+
+backend/database/caelestis.backup
