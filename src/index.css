@@ -1,0 +1,22 @@
+:root {
+  --bg-primary: #120A2A;      
+  --bg-card: #1A113C;         
+  --bg-banner: #1E124A;       
+  --primary-gold: #D9AA55;   
+  --text-main: #F3EDFA;      
+  --text-muted: #9E92C0;     
+  --border-color: #2F2161;    
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: 'Cinzel', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
