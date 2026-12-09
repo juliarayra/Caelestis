@@ -70,10 +70,11 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(
+    configuration.setAllowedOrigins(
     List.of(
         "http://localhost:5174",
-        "https://caelestis-k6575tqai-caelestis.vercel.app"
+        "https://caelestis-k6575tqai-caelestis.vercel.app",
+        "https://caelestis-84wngzj13-caelestis.vercel.app"
     )
 );
 
