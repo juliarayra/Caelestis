@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Package, ArrowLeft } from 'lucide-react';
@@ -16,7 +17,7 @@ export function MeusPedidos() {
         async function carregarPedidos() {
             try {
                 const response = await fetch(
-                    'http://localhost:8080/api/pedidos',
+                    API_URL + '/api/pedidos',
                     {
                         headers: {
                             Authorization: `Bearer ${user.token}`
@@ -32,7 +33,7 @@ export function MeusPedidos() {
 
                 const itensPromises = data.map(async (pedido) => {
                     const itensResponse = await fetch(
-                        `http://localhost:8080/api/livros-pedidos/pedido/${pedido.idPedido}`,
+                        `${API_URL}/api/livros-pedidos/pedido/${pedido.idPedido}`,
                         {
                             headers: {
                                 Authorization: `Bearer ${user.token}`
@@ -77,7 +78,7 @@ export function MeusPedidos() {
 
         try {
             const response = await fetch(
-                `http://localhost:8080/api/pedidos/${idPedido}/cancelar`,
+                `${API_URL}/api/pedidos/${idPedido}/cancelar`,
                 {
                     method: 'PATCH',
                     headers: {

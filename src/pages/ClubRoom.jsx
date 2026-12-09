@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
@@ -16,7 +17,7 @@ import { ClubPost } from '../components/ClubPost';
 import logoMoonImg from '../assets/caelestis_bookclub.png';
 import backgroundImg from '../assets/background_image_login.png';
 
-const API = 'http://localhost:8080';
+const API = API_URL;
 
 const temas = {
   personagens: 'Personagens e acontecimentos',

@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -14,7 +15,7 @@ import {
 
 import { useAuth } from '../context/useAuth';
 
-const API = 'http://localhost:8080';
+const API = API_URL;
 
 const temas = {
     personagens: 'Personagens e acontecimentos',

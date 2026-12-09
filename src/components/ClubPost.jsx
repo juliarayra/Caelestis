@@ -1,9 +1,10 @@
+import { API_URL } from "../api.js";
 
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Heart, MarginLeft, MessageCircle, Trash2 } from 'lucide-react';
 
-const API_URL = 'http://localhost:8080';
+
 
 function formatRelativeDate(date) {
     if (!date) return '';

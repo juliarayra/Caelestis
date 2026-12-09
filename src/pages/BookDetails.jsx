@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
@@ -22,7 +23,7 @@ export function BookDetails() {
     const carregarLivro = async () => {
       try {
         const response = await fetch(
-          `http://localhost:8080/api/livros/${id}`
+          `${API_URL}/api/livros/${id}`
         );
 
         if (!response.ok) {
@@ -46,7 +47,7 @@ export function BookDetails() {
     const verificarEstante = async () => {
       try {
         const response = await fetch(
-          'http://localhost:8080/api/estante',
+          API_URL + '/api/estante',
           {
             headers: {
               Authorization: `Bearer ${user.token}`
@@ -144,7 +145,7 @@ export function BookDetails() {
       setShelfError(false);
 
       const response = await fetch(
-        'http://localhost:8080/api/estante',
+        API_URL + '/api/estante',
         {
           method: 'POST',
           headers: {
@@ -204,7 +205,7 @@ export function BookDetails() {
           <div style={styles.imageFrame}>
             {book.imagem ? (
               <img
-                src={`http://localhost:8080${book.imagem}`}
+                src={`${API_URL}${book.imagem}`}
                 alt={`Capa de ${book.titulo}`}
                 style={styles.image}
               />

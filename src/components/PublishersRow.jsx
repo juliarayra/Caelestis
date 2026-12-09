@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useNavigate } from 'react-router-dom';
 import { Landmark, ArrowRight } from 'lucide-react';
 
@@ -31,7 +32,7 @@ export function PublishersRow({ title, publishers }) {
             <div style={styles.cardContent}>
               {pub.imagem ? (
                 <img
-                  src={`http://localhost:8080${pub.imagem}`}
+                  src={`${API_URL}${pub.imagem}`}
                   alt={`Logo ${pub.nome}`}
                   style={{
                     width: '90px',

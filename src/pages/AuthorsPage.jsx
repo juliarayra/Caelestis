@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useNavigate } from 'react-router-dom';
 import { User, Search, ArrowLeft, BookOpen } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -11,8 +12,8 @@ export function AuthorsPage() {
     const carregarAutores = async () => {
       try {
         const [autoresResponse, livrosResponse] = await Promise.all([
-          fetch('http://localhost:8080/api/autores'),
-          fetch('http://localhost:8080/api/livros')
+          fetch(API_URL + '/api/autores'),
+          fetch(API_URL + '/api/livros')
         ]);
 
         if (!autoresResponse.ok || !livrosResponse.ok) {
@@ -26,7 +27,7 @@ export function AuthorsPage() {
           id: author.idAutor,
           name: author.nome,
           image: author.imagem
-            ? `http://localhost:8080${author.imagem}`
+            ? `${API_URL}${author.imagem}`
             : null,
           booksCount: livros.filter(
             (livro) => livro.autor?.idAutor === author.idAutor

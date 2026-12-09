@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useEffect, useState } from 'react';
 import { BookCard } from '../components/BookCard';
 
@@ -9,7 +10,7 @@ export function Releases() {
     useEffect(() => {
         const carregarLancamentos = async () => {
             try {
-                const response = await fetch('http://localhost:8080/api/livros');
+                const response = await fetch(API_URL + '/api/livros');
 
                 if (!response.ok) {
                     throw new Error('Não foi possível carregar os lançamentos.');

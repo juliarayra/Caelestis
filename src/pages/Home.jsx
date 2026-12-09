@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { Sparkles, BookOpen, Heart, Eye, Moon, Layers, Smile, Landmark, ChevronRight, ArrowRight } from 'lucide-react';
 import { BookCard } from '../components/BookCard';
 import { AuthorsRow } from '../components/AuthorsRow';
@@ -31,7 +32,7 @@ export function Home() {
   useEffect(() => {
     const carregarLivros = async () => {
       try {
-        const response = await fetch('http://localhost:8080/api/livros');
+        const response = await fetch(API_URL + '/api/livros');
 
         if (!response.ok) {
           throw new Error('Não foi possível carregar os livros.');
@@ -53,7 +54,7 @@ export function Home() {
     const carregarMaisVendidos = async () => {
       try {
         const response = await fetch(
-          'http://localhost:8080/api/livros/mais-vendidos'
+          API_URL + '/api/livros/mais-vendidos'
         );
 
         if (!response.ok) {
@@ -75,7 +76,7 @@ export function Home() {
   useEffect(() => {
     const carregarAutores = async () => {
       try {
-        const response = await fetch('http://localhost:8080/api/autores');
+        const response = await fetch(API_URL + '/api/autores');
 
         if (!response.ok) {
           throw new Error('Não foi possível carregar os autores.');
@@ -94,7 +95,7 @@ export function Home() {
   useEffect(() => {
     const carregarEditoras = async () => {
       try {
-        const response = await fetch('http://localhost:8080/api/editoras/publicas');
+        const response = await fetch(API_URL + '/api/editoras/publicas');
 
         if (!response.ok) {
           throw new Error('Erro ao carregar editoras.');
@@ -114,7 +115,7 @@ export function Home() {
     id: author.idAutor,
     name: author.nome,
     image: author.imagem
-      ? `http://localhost:8080${author.imagem}`
+      ? `${API_URL}${author.imagem}`
       : null,
     booksCount: books.filter(
       book => book.autor?.idAutor === author.idAutor

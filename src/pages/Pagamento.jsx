@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 
 import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -28,7 +29,7 @@ export function Pagamento() {
         async function carregarPedido() {
             try {
                 const response = await fetch(
-                    `http://localhost:8080/api/pedidos/${id}`,
+                    `${API_URL}/api/pedidos/${id}`,
                     {
                         headers: {
                             Authorization: `Bearer ${user.token}`
@@ -99,7 +100,7 @@ export function Pagamento() {
 
         try {
             const response = await fetch(
-                `http://localhost:8080/api/pedidos/${id}/status?status=APROVADO`,
+                `${API_URL}/api/pedidos/${id}/status?status=APROVADO`,
                 {
                     method: 'PATCH',
                     headers: {

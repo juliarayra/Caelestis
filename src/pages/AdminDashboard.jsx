@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useAuth } from '../context/AuthContext';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -112,9 +113,9 @@ export function AdminDashboard() {
         };
 
         const [livrosResponse, categoriasResponse, editorasResponse] = await Promise.all([
-          fetch('http://localhost:8080/api/livros', { headers }),
-          fetch('http://localhost:8080/api/categorias', { headers }),
-          fetch('http://localhost:8080/api/editoras', { headers })
+          fetch(API_URL + '/api/livros', { headers }),
+          fetch(API_URL + '/api/categorias', { headers }),
+          fetch(API_URL + '/api/editoras', { headers })
         ]);
 
         if (
@@ -163,7 +164,7 @@ export function AdminDashboard() {
     const carregarAutores = async () => {
       try {
         const response = await fetch(
-          'http://localhost:8080/api/autores',
+          API_URL + '/api/autores',
           {
             headers: {
               Authorization: `Bearer ${user?.token}`
@@ -206,15 +207,15 @@ export function AdminDashboard() {
 
         const [responseDashboard, responsePedidos, responseUsuarios] = await Promise.all([
           fetch(
-            `http://localhost:8080/api/dashboard/indicadores?periodo=${periodoSelecionado}`,
+            `${API_URL}/api/dashboard/indicadores?periodo=${periodoSelecionado}`,
             { headers }
           ),
           fetch(
-            'http://localhost:8080/api/pedidos',
+            API_URL + '/api/pedidos',
             { headers }
           ),
           fetch(
-            'http://localhost:8080/api/usuarios',
+            API_URL + '/api/usuarios',
             { headers }
           )
         ]);
@@ -360,7 +361,7 @@ export function AdminDashboard() {
     const formData = new FormData();
     formData.append('imagem', image);
 
-    const response = await fetch('http://localhost:8080/api/upload/livro', {
+    const response = await fetch(API_URL + '/api/upload/livro', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${user?.token}`
@@ -397,7 +398,7 @@ export function AdminDashboard() {
     try {
       const imagem = await uploadBookImage(selectedImage);
 
-      const response = await fetch('http://localhost:8080/api/livros', {
+      const response = await fetch(API_URL + '/api/livros', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -465,7 +466,7 @@ export function AdminDashboard() {
     if (window.confirm('Deseja remover este livro?')) {
       try {
         const response = await fetch(
-          `http://localhost:8080/api/livros/${id}`,
+          `${API_URL}/api/livros/${id}`,
           {
             method: 'DELETE',
             headers: {
@@ -494,12 +495,12 @@ export function AdminDashboard() {
     console.log("ID DO LIVRO:", book.id);
     try {
       const [livroResponse, estoqueResponse] = await Promise.all([
-        fetch(`http://localhost:8080/api/livros/${book.id}`, {
+        fetch(`${API_URL}/api/livros/${book.id}`, {
           headers: {
             Authorization: `Bearer ${user?.token}`
           }
         }),
-        fetch(`http://localhost:8080/api/estoques/livro/${book.id}`, {
+        fetch(`${API_URL}/api/estoques/livro/${book.id}`, {
           headers: {
             Authorization: `Bearer ${user?.token}`
           }
@@ -531,7 +532,7 @@ export function AdminDashboard() {
       setSelectedImage(null);
       setImagePreview(
         livro.imagem
-          ? `http://localhost:8080${livro.imagem}`
+          ? `${API_URL}${livro.imagem}`
           : ''
       );
 
@@ -553,7 +554,7 @@ export function AdminDashboard() {
         ? await uploadBookImage(selectedImage)
         : null;
       const response = await fetch(
-        `http://localhost:8080/api/livros/${editingBook}`,
+        `${API_URL}/api/livros/${editingBook}`,
         {
           method: 'PUT',
           headers: {
@@ -583,7 +584,7 @@ export function AdminDashboard() {
       setImagePreview('');
 
       const livrosResponse = await fetch(
-        'http://localhost:8080/api/livros',
+        API_URL + '/api/livros',
         {
           headers: {
             Authorization: `Bearer ${user?.token}`
@@ -620,7 +621,7 @@ export function AdminDashboard() {
     const formData = new FormData();
     formData.append('imagem', image);
 
-    const response = await fetch('http://localhost:8080/api/upload/editora', {
+    const response = await fetch(API_URL + '/api/upload/editora', {
       method: 'POST',
       headers: {
         Authorization: `Bearer ${user?.token}`
@@ -648,7 +649,7 @@ export function AdminDashboard() {
         imagem = await uploadPublisherImage(selectedPublisherImage);
       }
 
-      const response = await fetch('http://localhost:8080/api/editoras', {
+      const response = await fetch(API_URL + '/api/editoras', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -707,7 +708,7 @@ export function AdminDashboard() {
         formData.append('imagem', selectedAuthorImage);
 
         const uploadResponse = await fetch(
-          'http://localhost:8080/api/upload/autor',
+          API_URL + '/api/upload/autor',
           {
             method: 'POST',
             headers: {
@@ -729,8 +730,8 @@ export function AdminDashboard() {
 
       const response = await fetch(
         editando
-          ? `http://localhost:8080/api/autores/${editingAuthor.id}`
-          : 'http://localhost:8080/api/autores',
+          ? `${API_URL}/api/autores/${editingAuthor.id}`
+          : API_URL + '/api/autores',
         {
           method: editando ? 'PUT' : 'POST',
           headers: {
@@ -801,7 +802,7 @@ export function AdminDashboard() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/editoras/${id}`,
+        `${API_URL}/api/editoras/${id}`,
         {
           method: 'DELETE',
           headers: {
@@ -834,7 +835,7 @@ export function AdminDashboard() {
 
     try {
       const response = await fetch(
-        `http://localhost:8080/api/autores/${id}`,
+        `${API_URL}/api/autores/${id}`,
         {
           method: 'DELETE',
           headers: {
@@ -900,7 +901,7 @@ export function AdminDashboard() {
         ? await uploadPublisherImage(selectedPublisherImage)
         : null;
 
-      const response = await fetch(`http://localhost:8080/api/editoras/${publisher.idEditora}`, {
+      const response = await fetch(`${API_URL}/api/editoras/${publisher.idEditora}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -936,7 +937,7 @@ export function AdminDashboard() {
       setSelectedPublisherImage(null);
       setPublisherImagePreview(
         updatedPublisher.imagem
-          ? `http://localhost:8080${updatedPublisher.imagem}`
+          ? `${API_URL}${updatedPublisher.imagem}`
           : ''
       );
 
@@ -2711,7 +2712,7 @@ export function AdminDashboard() {
                               setSelectedAuthorImage(null);
                               setAuthorImagePreview(
                                 author.image
-                                  ? `http://localhost:8080${author.image}`
+                                  ? `${API_URL}${author.image}`
                                   : ''
                               );
 
@@ -3067,7 +3068,7 @@ export function AdminDashboard() {
                               setSelectedPublisherImage(null);
                               setPublisherImagePreview(
                                 editora.imagem
-                                  ? `http://localhost:8080${editora.imagem}`
+                                  ? `${API_URL}${editora.imagem}`
                                   : ''
                               );
                               setEditingPublisher(true);

@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -16,8 +17,8 @@ export function AuthorDetails() {
     const carregarDados = async () => {
       try {
         const [authorResponse, booksResponse] = await Promise.all([
-          fetch(`http://localhost:8080/api/autores/${id}`),
-          fetch('http://localhost:8080/api/livros')
+          fetch(`${API_URL}/api/autores/${id}`),
+          fetch(API_URL + '/api/livros')
         ]);
 
         if (!authorResponse.ok || !booksResponse.ok) {
@@ -62,7 +63,7 @@ export function AuthorDetails() {
         <div style={styles.avatar}>
           {author.imagem ? (
             <img
-              src={`http://localhost:8080${author.imagem}`}
+              src={`${API_URL}${author.imagem}`}
               alt={author.nome}
               style={styles.avatarImg}
             />

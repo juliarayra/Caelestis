@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Package } from 'lucide-react';
@@ -21,10 +22,10 @@ export function PedidoDetalhes() {
                 };
 
                 const [pedidoResponse, itensResponse] = await Promise.all([
-                    fetch(`http://localhost:8080/api/pedidos/${id}`, {
+                    fetch(`${API_URL}/api/pedidos/${id}`, {
                         headers
                     }),
-                    fetch(`http://localhost:8080/api/livros-pedidos/pedido/${id}`, {
+                    fetch(`${API_URL}/api/livros-pedidos/pedido/${id}`, {
                         headers
                     })
                 ]);
@@ -62,7 +63,7 @@ export function PedidoDetalhes() {
 
         return imagem.startsWith('http')
             ? imagem
-            : `http://localhost:8080${imagem.startsWith('/') ? '' : '/'}${imagem}`;
+            : `${API_URL}${imagem.startsWith('/') ? '' : '/'}${imagem}`;
     };
 
     const totalUnidades = itens.reduce(

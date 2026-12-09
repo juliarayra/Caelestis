@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
@@ -24,7 +25,7 @@ export default function SearchResults() {
                 setError('');
 
                 const response = await fetch(
-                    `http://localhost:8080/api/livros/pesquisar?termo=${encodeURIComponent(searchTerm)}`
+                    `${API_URL}/api/livros/pesquisar?termo=${encodeURIComponent(searchTerm)}`
                 );
 
                 if (!response.ok) {

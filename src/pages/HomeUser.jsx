@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import {
   Sparkles,
   BookOpen,
@@ -55,7 +56,7 @@ export function HomeUser() {
   useEffect(() => {
     const carregarLivros = async () => {
       try {
-        const response = await fetch('http://localhost:8080/api/livros', {
+        const response = await fetch(API_URL + '/api/livros', {
           headers: {
             Authorization: `Bearer ${user?.token}`
           }
@@ -81,8 +82,8 @@ export function HomeUser() {
     const carregarAutoresEEditoras = async () => {
       try {
         const [autoresResponse, editorasResponse] = await Promise.all([
-          fetch('http://localhost:8080/api/autores'),
-          fetch('http://localhost:8080/api/editoras/publicas')
+          fetch(API_URL + '/api/autores'),
+          fetch(API_URL + '/api/editoras/publicas')
         ]);
 
         if (!autoresResponse.ok || !editorasResponse.ok) {
@@ -108,7 +109,7 @@ export function HomeUser() {
     id: autor.idAutor,
     name: autor.nome,
     image: autor.imagem
-      ? `http://localhost:8080${autor.imagem}`
+      ? `${API_URL}${autor.imagem}`
       : '',
     booksCount: books.filter(
       book => book.autor?.idAutor === autor.idAutor

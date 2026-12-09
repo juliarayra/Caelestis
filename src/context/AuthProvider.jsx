@@ -1,8 +1,9 @@
+import { API_URL } from "../api.js";
 
 import { useState, useEffect } from 'react';
 import { AuthContext } from './AuthContext';
 
-const API_URL = 'http://localhost:8080';
+
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {

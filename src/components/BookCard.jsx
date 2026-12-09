@@ -57,7 +57,7 @@ export function BookCard({ book }) {
       <div style={styles.imagePlaceholder}>
         {book.imagem ? (
           <img
-            src={`http://localhost:8080${book.imagem}`}
+            src={`${API_URL}${book.imagem}`}
             alt={`Capa de ${book.title}`}
             style={{
               width: '100%',

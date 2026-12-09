@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 
 import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
@@ -75,7 +76,7 @@ export function UserProfile() {
       setShelfError('');
 
       const response = await fetch(
-        'http://localhost:8080/api/estante',
+        API_URL + '/api/estante',
         {
           headers: {
             Authorization: `Bearer ${user.token}`
@@ -99,7 +100,7 @@ export function UserProfile() {
   const handleStatusChange = async (idLivro, novoStatus) => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/estante/${idLivro}`,
+        `${API_URL}/api/estante/${idLivro}`,
         {
           method: 'PUT',
           headers: {
@@ -132,7 +133,7 @@ export function UserProfile() {
   const handleRemoveFromShelf = async (idLivro) => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/estante/${idLivro}`,
+        `${API_URL}/api/estante/${idLivro}`,
         {
           method: 'DELETE',
           headers: {
@@ -169,7 +170,7 @@ export function UserProfile() {
         (user.imagem
           ? user.imagem.startsWith('http')
             ? user.imagem
-            : `http://localhost:8080${user.imagem}`
+            : `${API_URL}${user.imagem}`
           : '')
     }));
   }, [user]);
@@ -180,7 +181,7 @@ export function UserProfile() {
 
       try {
         const response = await fetch(
-          'http://localhost:8080/api/usuarios/endereco',
+          API_URL + '/api/usuarios/endereco',
           {
             headers: {
               Authorization: `Bearer ${user.token}`
@@ -246,7 +247,7 @@ export function UserProfile() {
         formData.append('imagem', avatarFile);
 
         const response = await fetch(
-          'http://localhost:8080/api/upload/perfil',
+          API_URL + '/api/upload/perfil',
           {
             method: 'POST',
             headers: {
@@ -263,7 +264,7 @@ export function UserProfile() {
         }
 
         imagem = data.imagem;
-        avatarUrl = `http://localhost:8080${data.imagem}`;
+        avatarUrl = `${API_URL}${data.imagem}`;
       }
 
       const result = await updateProfile({
@@ -306,7 +307,7 @@ export function UserProfile() {
 
     try {
       const response = await fetch(
-        'http://localhost:8080/api/usuarios/endereco',
+        API_URL + '/api/usuarios/endereco',
         {
           method: 'PUT',
           headers: {
@@ -632,7 +633,7 @@ export function UserProfile() {
                     <img
                       src={
                         book.livro?.imagem
-                          ? `http://localhost:8080${book.livro.imagem}`
+                          ? `${API_URL}${book.livro.imagem}`
                           : '/placeholder-book.png'
                       }
                       alt={`Capa de ${book.livro?.titulo || 'livro'}`}

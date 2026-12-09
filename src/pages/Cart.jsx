@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Trash2, Minus, Plus, BookOpen } from 'lucide-react';
@@ -105,7 +106,7 @@ function parsePrice(price) {
       // Verifica se já existe um pedido pendente
       if (pedidoId) {
         const pendingResponse = await fetch(
-          `http://localhost:8080/api/pedidos/${pedidoId}`,
+          `${API_URL}/api/pedidos/${pedidoId}`,
           {
             headers: {
               Authorization: `Bearer ${user.token}`
@@ -132,7 +133,7 @@ function parsePrice(price) {
       // Cria um pedido caso não exista um pendente
       if (!pedidoId) {
         const pedidoResponse = await fetch(
-          'http://localhost:8080/api/pedidos',
+          API_URL + '/api/pedidos',
           {
             method: 'POST',
             headers: {
@@ -164,7 +165,7 @@ function parsePrice(price) {
       }));
 
       const syncResponse = await fetch(
-        `http://localhost:8080/api/livros-pedidos/pedido/${pedidoId}/sincronizar`,
+        `${API_URL}/api/livros-pedidos/pedido/${pedidoId}/sincronizar`,
         {
           method: 'POST',
           headers: {
@@ -215,7 +216,7 @@ function parsePrice(price) {
                 <div style={styles.bookImage}>
                   {book.imagem ? (
                     <img
-                      src={`http://localhost:8080${book.imagem}`}
+                      src={`${API_URL}${book.imagem}`}
                       alt={`Capa de ${book.title}`}
                       style={{
                         width: '100%',

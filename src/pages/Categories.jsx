@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { BookOpen, Sparkles, Heart, Eye, Moon, Layers, Smile, Landmark } from 'lucide-react';
@@ -25,7 +26,7 @@ export function Categories() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/livros')
+    fetch(API_URL + '/api/livros')
       .then(response => {
         if (!response.ok) {
           throw new Error('Erro ao carregar livros');

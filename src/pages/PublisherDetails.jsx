@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Landmark } from 'lucide-react';
@@ -15,8 +16,8 @@ export function PublisherDetails() {
     const carregarDados = async () => {
       try {
         const [publisherResponse, booksResponse] = await Promise.all([
-          fetch(`http://localhost:8080/api/editoras/publicas/${id}`),
-          fetch('http://localhost:8080/api/livros')
+          fetch(`${API_URL}/api/editoras/publicas/${id}`),
+          fetch(API_URL + '/api/livros')
         ]);
 
         if (!publisherResponse.ok || !booksResponse.ok) {
@@ -62,7 +63,7 @@ export function PublisherDetails() {
         <div style={styles.avatar}>
           {publisher.imagem ? (
             <img
-              src={`http://localhost:8080${publisher.imagem}`}
+              src={`${API_URL}${publisher.imagem}`}
               alt={publisher.nome}
               style={styles.avatarImg}
             />

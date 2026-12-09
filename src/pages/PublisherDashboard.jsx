@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -109,7 +110,7 @@ export function PublisherDashboard() {
         const formData = new FormData();
         formData.append('imagem', file);
 
-        const response = await fetch('http://localhost:8080/api/upload/editora', {
+        const response = await fetch(API_URL + '/api/upload/editora', {
             method: 'POST',
             headers: {
                 Authorization: `Bearer ${user?.token}`
@@ -171,7 +172,7 @@ export function PublisherDashboard() {
             }
 
             const response = await fetch(
-                `http://localhost:8080/api/editoras/${publisher.idEditora}`,
+                `${API_URL}/api/editoras/${publisher.idEditora}`,
                 {
                     method: 'PUT',
                     headers: {
@@ -228,10 +229,10 @@ export function PublisherDashboard() {
                 };
 
                 const [livrosResponse, categoriasResponse, estoqueResponse, editoraResponse] = await Promise.all([
-                    fetch('http://localhost:8080/api/livros', { headers }),
-                    fetch('http://localhost:8080/api/categorias', { headers }),
-                    fetch('http://localhost:8080/api/estoques', { headers }),
-                    fetch('http://localhost:8080/api/editoras/minha-editora', { headers })
+                    fetch(API_URL + '/api/livros', { headers }),
+                    fetch(API_URL + '/api/categorias', { headers }),
+                    fetch(API_URL + '/api/estoques', { headers }),
+                    fetch(API_URL + '/api/editoras/minha-editora', { headers })
                 ]);
 
                 if (
@@ -282,7 +283,7 @@ export function PublisherDashboard() {
         const formData = new FormData();
         formData.append('imagem', image);
 
-        const response = await fetch('http://localhost:8080/api/upload/livro', {
+        const response = await fetch(API_URL + '/api/upload/livro', {
             method: 'POST',
             headers: {
                 Authorization: `Bearer ${user?.token}`
@@ -318,8 +319,8 @@ export function PublisherDashboard() {
 
             const response = await fetch(
                 isEditing
-                    ? `http://localhost:8080/api/livros/${editingBookId}`
-                    : 'http://localhost:8080/api/livros',
+                    ? `${API_URL}/api/livros/${editingBookId}`
+                    : API_URL + '/api/livros',
                 {
                     method: isEditing ? 'PUT' : 'POST',
                     headers: {
@@ -347,7 +348,7 @@ export function PublisherDashboard() {
                 );
             }
 
-            const livrosResponse = await fetch('http://localhost:8080/api/livros', {
+            const livrosResponse = await fetch(API_URL + '/api/livros', {
                 headers: {
                     Authorization: `Bearer ${user?.token}`
                 }
@@ -365,7 +366,7 @@ export function PublisherDashboard() {
             );
 
             const estoqueResponse = await fetch(
-                'http://localhost:8080/api/estoques',
+                API_URL + '/api/estoques',
                 {
                     headers: {
                         Authorization: `Bearer ${user?.token}`
@@ -412,7 +413,7 @@ export function PublisherDashboard() {
     const handleEditBook = async (book) => {
         try {
             const response = await fetch(
-                `http://localhost:8080/api/estoques/livro/${book.idLivro}`,
+                `${API_URL}/api/estoques/livro/${book.idLivro}`,
                 {
                     headers: {
                         Authorization: `Bearer ${user?.token}`
@@ -429,7 +430,7 @@ export function PublisherDashboard() {
             setSelectedBookImage(null);
             setBookImagePreview(
                 book.imagem
-                    ? `http://localhost:8080${book.imagem}`
+                    ? `${API_URL}${book.imagem}`
                     : ''
             );
 
@@ -458,7 +459,7 @@ export function PublisherDashboard() {
         if (!confirmar) return;
 
         try {
-            const response = await fetch(`http://localhost:8080/api/livros/${id}`, {
+            const response = await fetch(`${API_URL}/api/livros/${id}`, {
                 method: 'DELETE',
                 headers: {
                     Authorization: `Bearer ${user?.token}`
@@ -1118,7 +1119,7 @@ export function PublisherDashboard() {
                                 <div style={styles.publisherAvatar}>
                                     {publisher?.imagem ? (
                                         <img
-                                            src={`http://localhost:8080${publisher.imagem}`}
+                                            src={`${API_URL}${publisher.imagem}`}
                                             alt={`Logo da ${publisher.nome}`}
                                             style={{
                                                 width: '100%',

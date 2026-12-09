@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useState, useEffect } from 'react';
 import {
   MessageCircle,
@@ -70,7 +71,7 @@ export function BookClub() {
         setErroPosts(false);
 
         const clubeResponse = await fetch(
-          'http://localhost:8080/api/clubes/livro-do-mes'
+          API_URL + '/api/clubes/livro-do-mes'
         );
 
         if (!clubeResponse.ok) {
@@ -81,8 +82,8 @@ export function BookClub() {
         setClube(clubeData);
 
         const [discussoesResponse, livrosResponse] = await Promise.all([
-          fetch('http://localhost:8080/api/discussoes'),
-          fetch('http://localhost:8080/api/livros')
+          fetch(API_URL + '/api/discussoes'),
+          fetch(API_URL + '/api/livros')
         ]);
 
         if (!discussoesResponse.ok || !livrosResponse.ok) {
@@ -115,7 +116,7 @@ export function BookClub() {
         const publicacoesPorTema = await Promise.all(
           temas.map(async tema => {
             const response = await fetch(
-              `http://localhost:8080/api/publicacoes-clube/discussao/${discussaoAtual.idDiscussao}?tema=${encodeURIComponent(tema.nome)}`
+              `${API_URL}/api/publicacoes-clube/discussao/${discussaoAtual.idDiscussao}?tema=${encodeURIComponent(tema.nome)}`
             );
 
             if (!response.ok) {
@@ -145,10 +146,10 @@ export function BookClub() {
             try {
               const [comentariosResponse, curtidasResponse] = await Promise.all([
                 fetch(
-                  `http://localhost:8080/api/comentarios-publicacao/publicacao/${publicacao.idPublicacao}`
+                  `${API_URL}/api/comentarios-publicacao/publicacao/${publicacao.idPublicacao}`
                 ),
                 fetch(
-                  `http://localhost:8080/api/curtidas-publicacao/${publicacao.idPublicacao}`,
+                  `${API_URL}/api/curtidas-publicacao/${publicacao.idPublicacao}`,
                   {
                     headers: user?.token
                       ? { Authorization: `Bearer ${user.token}` }
@@ -301,7 +302,7 @@ export function BookClub() {
               ) : (
                 <>
                   <img
-                    src={`http://localhost:8080${clube.livroMes.imagem}`}
+                    src={`${API_URL}${clube.livroMes.imagem}`}
                     alt={`Capa de ${clube.livroMes.titulo}`}
                     style={styles.bookCover}
                   />

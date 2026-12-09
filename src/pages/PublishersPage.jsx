@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Landmark, Search, ArrowLeft } from 'lucide-react';
@@ -11,7 +12,7 @@ export function PublishersPage() {
   useEffect(() => {
     const carregarEditoras = async () => {
       try {
-        const response = await fetch('http://localhost:8080/api/editoras/publicas');
+        const response = await fetch(API_URL + '/api/editoras/publicas');
 
         if (!response.ok) {
           throw new Error('Erro ao carregar editoras.');
@@ -69,7 +70,7 @@ export function PublishersPage() {
             <div style={styles.iconCircle}>
               {pub.imagem ? (
                 <img
-                  src={`http://localhost:8080${pub.imagem}`}
+                  src={`${API_URL}${pub.imagem}`}
                   alt={`Logo ${pub.nome}`}
                   style={styles.publisherImage}
                 />

@@ -1,3 +1,4 @@
+import { API_URL } from "../api.js";
 
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -13,7 +14,7 @@ export function MaisVendidos() {
         const carregarRanking = async () => {
             try {
                 const response = await fetch(
-                    'http://localhost:8080/api/livros/mais-vendidos'
+                    API_URL + '/api/livros/mais-vendidos'
                 );
 
                 if (!response.ok) {
@@ -70,7 +71,7 @@ export function MaisVendidos() {
                                 <img
                                     src={
                                         livro.imagem
-                                            ? `http://localhost:8080${livro.imagem}`
+                                            ? `${API_URL}${livro.imagem}`
                                             : ''
                                     }
                                     alt={livro.titulo}
