@@ -11,6 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -85,4 +86,49 @@ public class LoginController {
 
         return ResponseEntity.ok(resposta);
     }
+
+
+@PostMapping("/cadastro")
+public ResponseEntity<?> cadastrar(@RequestBody Map<String, String> dados) {
+
+    try {
+        Usuario usuario = new Usuario();
+
+        usuario.setNome(dados.get("nome"));
+        usuario.setNomeUsuario(dados.get("nomeUsuario"));
+        usuario.setEmail(dados.get("email").trim().toLowerCase());
+        usuario.setTelefone(dados.get("telefone"));
+
+        String nascimento = dados.get("dataNascimento");
+
+        if (nascimento != null && !nascimento.isBlank()) {
+            usuario.setDataNascimento(LocalDate.parse(nascimento));
+        }
+
+        String tipoConta = dados.get("tipoConta");
+
+        Editora editora = null;
+
+        if ("EDITORA".equalsIgnoreCase(tipoConta)) {
+            editora = new Editora();
+            editora.setNome(dados.get("nomeEditora"));
+            editora.setCnpj(dados.get("cnpj"));
+        }
+
+        loginService.cadastrar(
+                usuario,
+                dados.get("senha"),
+                tipoConta,
+                editora
+        );
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(Map.of("mensagem", "Cadastro realizado com sucesso!"));
+
+    } catch (IllegalArgumentException e) {
+        return ResponseEntity.badRequest()
+                .body(Map.of("mensagem", e.getMessage()));
+    }
+}
+
 }
