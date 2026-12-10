@@ -504,7 +504,7 @@ export function AdminDashboard() {
       const livroSalvo = await response.json();
 
       const categoria = categoriesList.find(
-        item => item.idCategoria === livroSalvo.idCategoria
+        item => String(item.idCategoria) === String(newBook.category)
       );
 
       setBooks(prev => [
