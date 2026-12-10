@@ -2,6 +2,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingCart, Check } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { API_URL } from '../api.js';
 
 export function BookCard({ book }) {
   const navigate = useNavigate();
