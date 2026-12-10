@@ -51,6 +51,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/curtidas-comentario/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/curtidas-comentario/**").authenticated()
                         .requestMatchers(HttpMethod.GET, "/api/curtidas-publicacao/**").permitAll()
+                        .requestMatchers("/error").permitAll()
                         .anyRequest().authenticated()
                 )
                 .oauth2ResourceServer(oauth2 -> oauth2.jwt(jwt -> {}))
