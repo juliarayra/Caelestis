@@ -1,6 +1,7 @@
 import { API_URL } from "../api.js";
 import { useNavigate } from 'react-router-dom';
 import { Landmark, ArrowRight } from 'lucide-react';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function PublishersRow({ title, publishers }) {
   const navigate = useNavigate();
@@ -32,7 +33,7 @@ export function PublishersRow({ title, publishers }) {
             <div style={styles.cardContent}>
               {pub.imagem ? (
                 <img
-                  src={`${API_URL}${pub.imagem}`}
+                  src={imagemUrl(pub.imagem)}
                   alt={`Logo ${pub.nome}`}
                   style={{
                     width: '90px',

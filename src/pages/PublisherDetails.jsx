@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Landmark } from 'lucide-react';
 import { BookCard } from '../components/BookCard';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function PublisherDetails() {
   const { id } = useParams();
@@ -63,7 +64,7 @@ export function PublisherDetails() {
         <div style={styles.avatar}>
           {publisher.imagem ? (
             <img
-              src={`${API_URL}${publisher.imagem}`}
+              src={imagemUrl(publisher.imagem)}
               alt={publisher.nome}
               style={styles.avatarImg}
             />

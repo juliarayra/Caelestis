@@ -6,6 +6,7 @@ import { PublishersRow } from '../components/PublishersRow';
 import { Link } from 'react-router-dom';
 import logoMoonImg from '../assets/caelestis_bookclub.png';
 import backgroundImg from '../assets/background_image_login.png';
+import { imagemUrl } from '../utils/imagemUrl';
 import { useEffect, useState } from 'react';
 
 const categories = [
@@ -115,8 +116,8 @@ export function Home() {
     id: author.idAutor,
     name: author.nome,
     image: author.imagem
-      ? `${API_URL}${author.imagem}`
-      : null,
+  ? imagemUrl(author.imagem)
+  : null,
     booksCount: books.filter(
       book => book.autor?.idAutor === author.idAutor
     ).length

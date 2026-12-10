@@ -109,7 +109,7 @@ export function HomeUser() {
     id: autor.idAutor,
     name: autor.nome,
     image: autor.imagem
-      ? `${API_URL}${autor.imagem}`
+      ? imagemUrl(autor.imagem)
       : '',
     booksCount: books.filter(
       book => book.autor?.idAutor === autor.idAutor

@@ -3,7 +3,7 @@ import { API_URL } from "../api.js";
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Heart, MarginLeft, MessageCircle, Trash2 } from 'lucide-react';
-
+import { imagemUrl } from '../utils/imagemUrl';
 
 
 function formatRelativeDate(date) {
@@ -46,7 +46,7 @@ function UserAvatar({ nome, imagem, size = 38 }) {
         }}>
             {imagem ? (
                 <img
-                    src={`${API_URL}${imagem}`}
+                    src={imagemUrl(imagem)}
                     alt={`Foto de ${nome || 'usuário'}`}
                     onError={e => {
                         e.currentTarget.style.display = 'none';

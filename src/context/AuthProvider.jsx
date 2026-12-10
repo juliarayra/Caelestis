@@ -2,6 +2,7 @@ import { API_URL } from "../api.js";
 
 import { useState, useEffect } from 'react';
 import { AuthContext } from './AuthContext';
+import { imagemUrl } from '../utils/imagemUrl';
 
 
 
@@ -153,15 +154,12 @@ export function AuthProvider({ children }) {
         email: data.email,
         name: data.nome || '',
         username: data.nomeUsuario || '',
-        name: data.nome,
         role: data.perfil || roles[data.idPerfil] || 'USER',
         token: data.token,
         imagem: data.imagem || null,
         avatarUrl: data.imagem
-          ? data.imagem.startsWith('http')
-            ? data.imagem
-            : `${API_URL}${data.imagem}`
-          : '',
+          ? imagemUrl(data.imagem)
+          : null,
         favoriteGenre: data.generoFavorito || '',
         bio: data.biografia || '',
         accentColor: data.corPerfil || '#D9AA55'

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ShoppingCart, Zap, Check, BookOpen } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function BookDetails() {
   const { id } = useParams();
@@ -205,7 +206,7 @@ export function BookDetails() {
           <div style={styles.imageFrame}>
             {book.imagem ? (
               <img
-                src={`${API_URL}${book.imagem}`}
+                src={imagemUrl(book.imagem)}
                 alt={`Capa de ${book.titulo}`}
                 style={styles.image}
               />

@@ -2,6 +2,7 @@ import { API_URL } from "../api.js";
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Landmark, Search, ArrowLeft } from 'lucide-react';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function PublishersPage() {
   const navigate = useNavigate();
@@ -70,7 +71,7 @@ export function PublishersPage() {
             <div style={styles.iconCircle}>
               {pub.imagem ? (
                 <img
-                  src={`${API_URL}${pub.imagem}`}
+                  src={imagemUrl(pub.imagem)}
                   alt={`Logo ${pub.nome}`}
                   style={styles.publisherImage}
                 />

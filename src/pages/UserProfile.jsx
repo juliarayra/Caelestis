@@ -2,6 +2,7 @@ import { API_URL } from "../api.js";
 
 import { useState, useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
+import { imagemUrl } from '../utils/imagemUrl';
 
 import {
   User,
@@ -167,11 +168,7 @@ export function UserProfile() {
       accentColor: user.accentColor || '#D9AA55',
       favoriteGenre: user.favoriteGenre || 'Fantasia',
       avatarUrl: user.avatarUrl ||
-        (user.imagem
-          ? user.imagem.startsWith('http')
-            ? user.imagem
-            : `${API_URL}${user.imagem}`
-          : '')
+        (user.imagem ? imagemUrl(user.imagem) : null)
     }));
   }, [user]);
 
@@ -264,7 +261,7 @@ export function UserProfile() {
         }
 
         imagem = data.imagem;
-        avatarUrl = `${API_URL}${data.imagem}`;
+        avatarUrl = imagemUrl(data.imagem);
       }
 
       const result = await updateProfile({
@@ -633,7 +630,7 @@ export function UserProfile() {
                     <img
                       src={
                         book.livro?.imagem
-                          ? `${API_URL}${book.livro.imagem}`
+                          ? imagemUrl(book.livro.imagem)
                           : '/placeholder-book.png'
                       }
                       alt={`Capa de ${book.livro?.titulo || 'livro'}`}

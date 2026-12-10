@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Package } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function PedidoDetalhes() {
     const { id } = useParams();
@@ -58,13 +59,7 @@ export function PedidoDetalhes() {
             currency: 'BRL'
         });
 
-    const formatarImagem = imagem => {
-        if (!imagem) return null;
-
-        return imagem.startsWith('http')
-            ? imagem
-            : `${API_URL}${imagem.startsWith('/') ? '' : '/'}${imagem}`;
-    };
+    const formatarImagem = imagem => imagemUrl(imagem) || null;
 
     const totalUnidades = itens.reduce(
         (total, item) => total + item.quantidade,

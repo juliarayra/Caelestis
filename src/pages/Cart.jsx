@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ShoppingBag, Trash2, Minus, Plus, BookOpen } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function Cart() {
   const navigate = useNavigate();
@@ -103,7 +104,6 @@ function parsePrice(price) {
     try {
       let pedidoId = localStorage.getItem(pendingOrderKey);
 
-      // Verifica se já existe um pedido pendente
       if (pedidoId) {
         const pendingResponse = await fetch(
           `${API_URL}/api/pedidos/${pedidoId}`,
@@ -130,7 +130,6 @@ function parsePrice(price) {
         }
       }
 
-      // Cria um pedido caso não exista um pendente
       if (!pedidoId) {
         const pedidoResponse = await fetch(
           API_URL + '/api/pedidos',
@@ -158,7 +157,6 @@ function parsePrice(price) {
         localStorage.setItem(pendingOrderKey, pedidoId);
       }
 
-      // Sincroniza todos os livros e quantidades do carrinho
       const itens = cart.map(book => ({
         idLivro: book.id,
         quantidade: book.quantity
@@ -216,7 +214,7 @@ function parsePrice(price) {
                 <div style={styles.bookImage}>
                   {book.imagem ? (
                     <img
-                      src={`${API_URL}${book.imagem}`}
+                      src={imagemUrl(book.imagem)}
                       alt={`Capa de ${book.title}`}
                       style={{
                         width: '100%',

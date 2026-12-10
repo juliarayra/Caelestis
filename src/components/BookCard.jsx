@@ -3,6 +3,7 @@ import { ShoppingCart, Check } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { API_URL } from '../api.js';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function BookCard({ book }) {
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ export function BookCard({ book }) {
       <div style={styles.imagePlaceholder}>
         {book.imagem ? (
           <img
-            src={`${API_URL}${book.imagem}`}
+            src={imagemUrl(book.imagem)}
             alt={`Capa de ${book.title}`}
             style={{
               width: '100%',

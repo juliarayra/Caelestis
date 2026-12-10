@@ -2,6 +2,7 @@ import { API_URL } from "../api.js";
 import { useNavigate } from 'react-router-dom';
 import { User, Search, ArrowLeft, BookOpen } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function AuthorsPage() {
   const navigate = useNavigate();
@@ -27,7 +28,7 @@ export function AuthorsPage() {
           id: author.idAutor,
           name: author.nome,
           image: author.imagem
-            ? `${API_URL}${author.imagem}`
+            ? imagemUrl(author.imagem)
             : null,
           booksCount: livros.filter(
             (livro) => livro.autor?.idAutor === author.idAutor

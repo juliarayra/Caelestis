@@ -1,6 +1,7 @@
 import { API_URL } from "../api.js";
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { imagemUrl } from '../utils/imagemUrl';
 import {
     LayoutDashboard,
     BookOpen,
@@ -430,7 +431,7 @@ export function PublisherDashboard() {
             setSelectedBookImage(null);
             setBookImagePreview(
                 book.imagem
-                    ? `${API_URL}${book.imagem}`
+                    ? imagemUrl(book.imagem)
                     : ''
             );
 
@@ -1119,7 +1120,7 @@ export function PublisherDashboard() {
                                 <div style={styles.publisherAvatar}>
                                     {publisher?.imagem ? (
                                         <img
-                                            src={`${API_URL}${publisher.imagem}`}
+                                            src={imagemUrl(publisher.imagem)}
                                             alt={`Logo da ${publisher.nome}`}
                                             style={{
                                                 width: '100%',

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import logoMoonImg from '../assets/caelestis_bookclub.png';
 import backgroundImg from '../assets/background_image_login.png';
+import { imagemUrl } from '../utils/imagemUrl';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
@@ -302,7 +303,7 @@ export function BookClub() {
               ) : (
                 <>
                   <img
-                    src={`${API_URL}${clube.livroMes.imagem}`}
+                    src={imagemUrl(clube.livroMes.imagem)}
                     alt={`Capa de ${clube.livroMes.titulo}`}
                     style={styles.bookCover}
                   />

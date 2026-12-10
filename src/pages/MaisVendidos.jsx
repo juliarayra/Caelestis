@@ -3,6 +3,7 @@ import { API_URL } from "../api.js";
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Trophy, ArrowLeft, BookOpen } from 'lucide-react';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function MaisVendidos() {
     const [ranking, setRanking] = useState([]);
@@ -69,11 +70,7 @@ export function MaisVendidos() {
                                 </div>
 
                                 <img
-                                    src={
-                                        livro.imagem
-                                            ? `${API_URL}${livro.imagem}`
-                                            : ''
-                                    }
+                                    src={imagemUrl(livro.imagem)}
                                     alt={livro.titulo}
                                     style={styles.cover}
                                 />

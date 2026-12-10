@@ -2,6 +2,7 @@ import { API_URL } from "../api.js";
 import { useAuth } from '../context/AuthContext';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { imagemUrl } from '../utils/imagemUrl';
 import {
   BookOpen, Users, Landmark, TrendingUp, Plus, Trash2,
   LogOut, LayoutDashboard, Edit3, ShoppingCart, ArrowRight, Pencil, X, MapPin
@@ -532,7 +533,7 @@ export function AdminDashboard() {
       setSelectedImage(null);
       setImagePreview(
         livro.imagem
-          ? `${API_URL}${livro.imagem}`
+          ? imagemUrl(livro.imagem)
           : ''
       );
 
@@ -937,7 +938,7 @@ export function AdminDashboard() {
       setSelectedPublisherImage(null);
       setPublisherImagePreview(
         updatedPublisher.imagem
-          ? `${API_URL}${updatedPublisher.imagem}`
+          ? imagemUrl(updatedPublisher.imagem)
           : ''
       );
 
@@ -2712,7 +2713,7 @@ export function AdminDashboard() {
                               setSelectedAuthorImage(null);
                               setAuthorImagePreview(
                                 author.image
-                                  ? `${API_URL}${author.image}`
+                                  ? imagemUrl(author.image)
                                   : ''
                               );
 
@@ -3068,7 +3069,7 @@ export function AdminDashboard() {
                               setSelectedPublisherImage(null);
                               setPublisherImagePreview(
                                 editora.imagem
-                                  ? `${API_URL}${editora.imagem}`
+                                  ? imagemUrl(editora.imagem)
                                   : ''
                               );
                               setEditingPublisher(true);

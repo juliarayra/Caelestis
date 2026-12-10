@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, User, BookOpen } from 'lucide-react';
 import { BookCard } from '../components/BookCard';
+import { imagemUrl } from '../utils/imagemUrl';
 
 export function AuthorDetails() {
   const { id } = useParams();
@@ -63,7 +64,7 @@ export function AuthorDetails() {
         <div style={styles.avatar}>
           {author.imagem ? (
             <img
-              src={`${API_URL}${author.imagem}`}
+              src={imagemUrl(author.imagem)}
               alt={author.nome}
               style={styles.avatarImg}
             />
