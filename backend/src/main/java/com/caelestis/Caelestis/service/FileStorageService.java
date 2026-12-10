@@ -1,18 +1,22 @@
+
 package com.caelestis.Caelestis.service;
 
+import com.cloudinary.Cloudinary;
+import com.cloudinary.utils.ObjectUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.UUID;
+import java.util.Map;
 
 @Service
 public class FileStorageService {
 
-    private final Path uploadDir = Paths.get("uploads");
+    private final Cloudinary cloudinary;
+
+    public FileStorageService(Cloudinary cloudinary) {
+        this.cloudinary = cloudinary;
+    }
 
     public String salvarImagem(MultipartFile arquivo, String pasta) {
 
@@ -27,29 +31,18 @@ public class FileStorageService {
         }
 
         try {
-            Path diretorio = uploadDir.resolve(pasta);
-            Files.createDirectories(diretorio);
+            Map resultado = cloudinary.uploader().upload(
+                    arquivo.getBytes(),
+                    ObjectUtils.asMap(
+                            "folder", "caelestis/" + pasta,
+                            "resource_type", "image"
+                    )
+            );
 
-            String nomeOriginal = arquivo.getOriginalFilename();
-
-            if (nomeOriginal == null) {
-                nomeOriginal = "imagem";
-            }
-
-            if (nomeOriginal.toLowerCase().endsWith(".jfif")) {
-                nomeOriginal = nomeOriginal.substring(0, nomeOriginal.length() - 5) + ".jpg";
-            }
-
-            String nomeArquivo = UUID.randomUUID() + "_" + nomeOriginal;
-
-            Path destino = diretorio.resolve(nomeArquivo);
-
-            Files.copy(arquivo.getInputStream(), destino);
-
-            return "/uploads/" + pasta + "/" + nomeArquivo;
+            return resultado.get("secure_url").toString();
 
         } catch (IOException e) {
-            throw new RuntimeException("Erro ao salvar a imagem.", e);
+            throw new RuntimeException("Erro ao enviar imagem para o Cloudinary.", e);
         }
     }
 }
