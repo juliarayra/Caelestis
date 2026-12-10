@@ -209,9 +209,11 @@ public class EditoraController {
             editora.setImagem(dados.getImagem());
         }
 
-        if ("ADMIN".equals(perfil)) {
-            editora.setStatus(dados.getStatus());
-        }
+        if ("ADMIN".equals(perfil)
+        && dados.getStatus() != null
+        && !dados.getStatus().isBlank()) {
+    editora.setStatus(dados.getStatus());
+}
 
         return editoraService.salvar(editora);
     }
