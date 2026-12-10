@@ -98,6 +98,35 @@ export function AdminDashboard() {
     livrosMaisVendidos: []
   });
 
+  const siglasPorNome = {
+    'ACRE': 'AC',
+    'ALAGOAS': 'AL',
+    'AMAPA': 'AP',
+    'AMAZONAS': 'AM',
+    'BAHIA': 'BA',
+    'CEARA': 'CE',
+    'DISTRITO FEDERAL': 'DF',
+    'ESPIRITO SANTO': 'ES',
+    'GOIAS': 'GO',
+    'MARANHAO': 'MA',
+    'MATO GROSSO': 'MT',
+    'MATO GROSSO DO SUL': 'MS',
+    'MINAS GERAIS': 'MG',
+    'PARA': 'PA',
+    'PARAIBA': 'PB',
+    'PARANA': 'PR',
+    'PERNAMBUCO': 'PE',
+    'PIAUI': 'PI',
+    'RIO DE JANEIRO': 'RJ',
+    'RIO GRANDE DO NORTE': 'RN',
+    'RIO GRANDE DO SUL': 'RS',
+    'RONDONIA': 'RO',
+    'RORAIMA': 'RR',
+    'SANTA CATARINA': 'SC',
+    'SAO PAULO': 'SP',
+    'SERGIPE': 'SE',
+    'TOCANTINS': 'TO'
+  };
   const [loadingDashboard, setLoadingDashboard] = useState(true);
 
 
@@ -305,7 +334,6 @@ export function AdminDashboard() {
       carregarDashboard();
     }
   }, [user, periodoSelecionado]);
-
 
   useEffect(() => {
     fetch('/mapa-brasil.svg')
@@ -1111,6 +1139,17 @@ export function AdminDashboard() {
       ? Number(estado[1] || 0) / totalVendasEstados * 100
       : 0
   }));
+
+  const siglaSelecionada = estadoSelecionado?.nome
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase();
+
+  const estadoEncontrado = estadosFormatados.find(
+    estado => estado.nome.toUpperCase() === siglasPorNome[siglaSelecionada]
+  );
+
+
   const totalVendasCategorias = vendasPorCategoria.reduce(
     (total, categoria) => total + Number(categoria[1] || 0),
     0
@@ -1481,24 +1520,12 @@ export function AdminDashboard() {
 
                       <div style={styles.regionRow}>
                         <span>Pedidos registrados</span>
-                        <strong>
-                          {(
-                            estadosFormatados.find(estado =>
-                              estado.nome.toUpperCase() ===
-                              estadoSelecionado.codigo.toUpperCase()
-                            )?.porcentagem || 0
-                          ).toFixed(1)}%
-                        </strong>
+                        <strong>{(estadoEncontrado?.porcentagem || 0).toFixed(1)}%</strong>
                       </div>
 
                       <div style={styles.regionRow}>
                         <span>Quantidade de pedidos</span>
-                        <strong>
-                          {estadosFormatados.find(estado =>
-                            estado.nome.toUpperCase() ===
-                            estadoSelecionado.codigo.toUpperCase()
-                          )?.quantidade || 0}
-                        </strong>
+                        <strong>{estadoEncontrado?.quantidade || 0}</strong>
                       </div>
 
                       <button
