@@ -20,6 +20,7 @@ import { useEffect, useState } from 'react';
 import { BookCard } from '../components/BookCard';
 import { AuthorsRow } from '../components/AuthorsRow';
 import { PublishersRow } from '../components/PublishersRow';
+import { imagemUrl } from '../utils/imagemUrl';
 
 import logoMoonImg from '../assets/caelestis_bookclub.png';
 import backgroundImg from '../assets/background_image_login.png';
