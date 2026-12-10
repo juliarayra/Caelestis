@@ -1485,7 +1485,7 @@ export function AdminDashboard() {
                           {(
                             estadosFormatados.find(estado =>
                               estado.nome.toUpperCase() ===
-                              estadoSelecionado.nome.toUpperCase()
+                              estadoSelecionado.codigo.toUpperCase()
                             )?.porcentagem || 0
                           ).toFixed(1)}%
                         </strong>
@@ -1496,7 +1496,7 @@ export function AdminDashboard() {
                         <strong>
                           {estadosFormatados.find(estado =>
                             estado.nome.toUpperCase() ===
-                            estadoSelecionado.nome.toUpperCase()
+                            estadoSelecionado.codigo.toUpperCase()
                           )?.quantidade || 0}
                         </strong>
                       </div>
