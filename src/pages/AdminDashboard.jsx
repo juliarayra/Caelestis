@@ -197,6 +197,7 @@ export function AdminDashboard() {
     carregarAutores();
   }, [user, books]);
 
+
   useEffect(() => {
     const carregarDashboard = async () => {
       try {
@@ -206,20 +207,16 @@ export function AdminDashboard() {
           Authorization: `Bearer ${user?.token}`
         };
 
-        const [responseDashboard, responsePedidos, responseUsuarios] = await Promise.all([
-          fetch(
-            `${API_URL}/api/dashboard/indicadores?periodo=${periodoSelecionado}`,
-            { headers }
-          ),
-          fetch(
-            API_URL + '/api/pedidos',
-            { headers }
-          ),
-          fetch(
-            API_URL + '/api/usuarios',
-            { headers }
-          )
-        ]);
+        const [responseDashboard, responsePedidos, responseUsuarios] =
+          await Promise.all([
+            fetch(
+              `${API_URL}/api/dashboard/indicadores?periodo=${periodoSelecionado}`,
+              { headers }
+            ),
+            fetch(API_URL + '/api/pedidos', { headers }),
+            fetch(API_URL + '/api/usuarios', { headers })
+          ]);
+
         if (!responseDashboard.ok) {
           throw new Error('Erro ao carregar indicadores.');
         }
@@ -236,13 +233,66 @@ export function AdminDashboard() {
         const dataPedidos = await responsePedidos.json();
         const dataUsuarios = await responseUsuarios.json();
 
+        const usuariosComPedidos = [
+          ...new Set(dataPedidos.map(pedido => pedido.idUsuario))
+        ];
+
+        const usuariosMap = new Map(
+          dataUsuarios.map(usuario => [usuario.idUsuario, usuario])
+        );
+
+        const idsEnderecos = [
+          ...new Set(
+            usuariosComPedidos
+              .map(idUsuario => usuariosMap.get(idUsuario)?.idEndereco)
+              .filter(Boolean)
+          )
+        ];
+
+        const enderecosResultados = await Promise.all(
+          idsEnderecos.map(async idEndereco => {
+            const response = await fetch(
+              `${API_URL}/api/enderecos/${idEndereco}`,
+              { headers }
+            );
+
+            if (!response.ok) {
+              console.error(`Erro ao buscar endereço ${idEndereco}`);
+              return null;
+            }
+
+            return response.json();
+          })
+        );
+
+        const enderecosMap = new Map(
+          enderecosResultados
+            .filter(Boolean)
+            .map(endereco => [endereco.idEndereco, endereco])
+        );
+
+        const pedidosComEstado = dataPedidos.map(pedido => {
+          const usuario = usuariosMap.get(pedido.idUsuario);
+          const endereco = usuario
+            ? enderecosMap.get(usuario.idEndereco)
+            : null;
+
+          return {
+            ...pedido,
+            estado: endereco?.estado?.toUpperCase() || null
+          };
+        });
+
         setDashboardData(dataDashboard);
-        setPedidos(dataPedidos);
+        setPedidos(pedidosComEstado);
+
         setClientesAtivos(
           dataUsuarios.filter(usuario =>
             usuario.idPerfil === 2 && usuario.status === 'ATIVO'
           )
         );
+
+        console.log('Pedidos com estado:', pedidosComEstado);
 
       } catch (error) {
         console.error('Erro ao carregar dashboard:', error);
@@ -255,6 +305,7 @@ export function AdminDashboard() {
       carregarDashboard();
     }
   }, [user, periodoSelecionado]);
+
 
   useEffect(() => {
     fetch('/mapa-brasil.svg')
@@ -1037,7 +1088,16 @@ export function AdminDashboard() {
 
   const vendasPorCategoria = dashboardData.vendasPorCategoria || [];
 
-  const vendasPorEstado = dashboardData.vendasPorEstado || [];
+  const vendasPorEstado = Object.entries(
+    pedidos.reduce((acumulado, pedido) => {
+      if (!pedido.estado) return acumulado;
+
+      acumulado[pedido.estado] =
+        (acumulado[pedido.estado] || 0) + 1;
+
+      return acumulado;
+    }, {})
+  );
 
   const totalVendasEstados = vendasPorEstado.reduce(
     (total, estado) => total + Number(estado[1] || 0),
@@ -1051,7 +1111,6 @@ export function AdminDashboard() {
       ? Number(estado[1] || 0) / totalVendasEstados * 100
       : 0
   }));
-
   const totalVendasCategorias = vendasPorCategoria.reduce(
     (total, categoria) => total + Number(categoria[1] || 0),
     0
@@ -1421,8 +1480,25 @@ export function AdminDashboard() {
                       </span>
 
                       <div style={styles.regionRow}>
-                        <span>Vendas registradas</span>
-                        <strong>0%</strong>
+                        <span>Pedidos registrados</span>
+                        <strong>
+                          {(
+                            estadosFormatados.find(estado =>
+                              estado.nome.toUpperCase() ===
+                              estadoSelecionado.nome.toUpperCase()
+                            )?.porcentagem || 0
+                          ).toFixed(1)}%
+                        </strong>
+                      </div>
+
+                      <div style={styles.regionRow}>
+                        <span>Quantidade de pedidos</span>
+                        <strong>
+                          {estadosFormatados.find(estado =>
+                            estado.nome.toUpperCase() ===
+                            estadoSelecionado.nome.toUpperCase()
+                          )?.quantidade || 0}
+                        </strong>
                       </div>
 
                       <button
@@ -1433,6 +1509,7 @@ export function AdminDashboard() {
                       </button>
                     </div>
                   )}
+
 
                   {selectedRegion && (
                     <div style={styles.regionDetailBox}>
