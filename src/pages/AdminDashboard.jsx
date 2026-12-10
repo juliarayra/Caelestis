@@ -533,6 +533,7 @@ export function AdminDashboard() {
 
       setSelectedImage(null);
       setImagePreview('');
+      setShowAddBookForm(false);
 
       alert('Livro cadastrado com sucesso!');
 
