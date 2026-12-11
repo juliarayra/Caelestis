@@ -115,6 +115,9 @@ const styles = {
     backgroundColor: '#0F0826',
     minHeight: '100vh',
     padding: '3rem 4rem',
+    width: '100%',
+    maxWidth: '1300px',
+    margin: '0 auto',
     color: '#F3EDFA'
   },
   backBtn: {

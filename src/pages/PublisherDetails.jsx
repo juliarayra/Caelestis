@@ -110,6 +110,9 @@ const styles = {
   container: {
     backgroundColor: '#0F0826',
     minHeight: '100vh',
+    width: '100%',
+    maxWidth: '1300px',
+    margin: '0 auto',
     padding: '3rem 4rem',
     color: '#F3EDFA'
   },
