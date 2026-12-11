@@ -118,6 +118,7 @@ const styles = {
     color: '#F3EDFA',
     maxWidth: '1300px',
     width: '100%',
+    margin: '0 auto'
   },
   header: {
     marginBottom: '3rem',

@@ -37,7 +37,6 @@ export function Releases() {
         <div style={styles.container}>
             <header style={styles.header}>
                 <span style={styles.tag}>NOVIDADES CAELESTIS</span>
-                <h1 style={styles.title}>Últimos lançamentos</h1>
                 <p style={styles.subtitle}>
                     Descubra as histórias que acabaram de chegar.
                 </p>
