@@ -77,9 +77,6 @@ export function PublisherDetails() {
       </section>
 
       <section style={styles.booksSection}>
-        <h2 style={styles.sectionTitle}>
-          Livros publicados por {publisher.nome}
-        </h2>
 
         {books.length > 0 ? (
           <div style={styles.booksGrid}>
@@ -108,7 +105,6 @@ export function PublisherDetails() {
 
 const styles = {
   container: {
-    backgroundColor: '#0F0826',
     minHeight: '100vh',
     width: '100%',
     maxWidth: '1300px',

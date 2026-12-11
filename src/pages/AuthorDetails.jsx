@@ -112,7 +112,6 @@ export function AuthorDetails() {
 
 const styles = {
   container: {
-    backgroundColor: '#0F0826',
     minHeight: '100vh',
     padding: '3rem 4rem',
     width: '100%',
